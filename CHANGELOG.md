@@ -1,5 +1,9 @@
 # derbar Changelog
 
+## [1.32] - 2026-12-21
+- Re-enable right-click menu on top of tooltips, in main dialog
+- Restore tooltips, which stopped appearing after the change to the `cygwin` toolchain
+
 ## [1.31] - 2026-11-12
 - add code to restore tray icon after Explorer restart
 
