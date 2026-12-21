@@ -666,7 +666,16 @@ static LRESULT CALLBACK WndProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM l
 
    case WM_NCRBUTTONUP:
       respond_to_tray_clicks(hwnd, WM_RBUTTONUP);
-      break;
+      //  Claude: return TRUE, so Windows does not also send WM_CONTEXTMENU
+      //  for this same click and open the menu a second time.
+      return TRUE;
+
+   //  Claude: controls with SS_NOTIFY (needed for tooltips) receive the
+   //  right-click themselves, so WM_NCRBUTTONUP never happens over them.
+   //  Windows passes it up to us as WM_CONTEXTMENU.
+   case WM_CONTEXTMENU:
+      respond_to_tray_clicks(hwnd, WM_RBUTTONUP);
+      return TRUE;
 
    case WM_SYSCOMMAND:
       // syslog("SYSCOMMAND>: wParam=%04X\n", wParam) ;
